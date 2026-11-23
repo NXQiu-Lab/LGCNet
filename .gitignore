@@ -1,0 +1,26 @@
+# Runtime products
+**/__pycache__/
+*.py[cod]
+**/.pytest_cache/
+**/results/
+**/runs/
+**/logs/
+**/cache/
+**/wandb/
+**/checkpoints/
+*.pt
+*.pth
+*.ckpt
+*.log
+events.out.tfevents.*
+**/tests/
+**/test_*.py
+.env
+.env.*
+!.env.example
+.DS_Store
+Thumbs.db
+# Data are intentionally deferred; keep documentation only for this release.
+/data/**
+!/data/**/
+!/data/**/README.md

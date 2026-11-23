@@ -1,0 +1,86 @@
+{
+  "prism": {
+    "repository": "https://github.com/imatge-upc/PRISM",
+    "commit": "b01bdec6d3955dbaa2b32611769f227f31ecd572",
+    "files": {
+      "LICENSE": "06dcddbb6908a0c6dd4a9e8ec822eea41d5a460a53089fecccc8a68049e99241",
+      "dataset/figshare_dataset.py": "2c307ceb1db2edc9638ebd656de770fe6c7b84a7d1099f1da94d0422738837f5",
+      "dataset/matbench_dataset.py": "eae4426ca5180a208882a88d7fdec95ac1bc6ec09bd405aff24df7ec5479dba9",
+      "dataset/utils.py": "9b86bc2d4874a4b7cb0c8ef40cb67db2a3f9f539ce549ab70d1b9aab055aa891",
+      "loader/loader.py": "5e59fae4b52d16603e449716b10ce478ca5d64fc9a748d6f1a2eb864fdfb1553",
+      "logger/logger.py": "144ec76b4bea408e1d9ec0a512d9cb968ed37ec0dc9c02cdf12d10c11c37f5b3",
+      "main.py": "9be72b911de491966a2c53df34980babff029c7228376754fd757c27b9be023f",
+      "models/attention.py": "593a6268740520bf30cd3598f77bd60b27d77f4ab75bb56c0d5b0418ae45ccbe",
+      "models/local_backbone.py": "74e12a909664ecf3372ed011877f9e86a0cd69effa0d0093401543474cb2bb17",
+      "models/comformer.py": "a99a78f133b19724bcc7c4d9eff7a49ef0822e14a3cee543d3094c09e49573db",
+      "models/comformer_conv.py": "744ad932c24797456c24c376b56ff5b773ab9ff33ff981496e80169c56695934",
+      "models/comformer_prism.py": "4db46352f1dcef9586b5bdf2880413d2461c0f3c3a28ca3b4d2c23cf402d6c50",
+      "models/master.py": "0d67d6070a44498abb84470f5c097948dcbfa2f98badfb4952779b4586f47374",
+      "models/prism.py": "a327ca0b11c2e8a4b2021ed50b300373bedccd3261fc322034c349469942cb00",
+      "models/utils.py": "a170b2c49abb6bf6b27129609c5a78d6c1c5499bea7a5a045daf9326e95abb4d",
+      "train/metrics.py": "be55cc3ab4881ba4189b9b954c3da922d34d21663488413a8ad59c85b901071c",
+      "train/train.py": "38712ec8cf9570c7d9a1491e5234b5c9d52e07ec044f4d11d4288c98d686828c"
+    },
+    "release_note": "Publication naming adaptation; original_source_files preserves pre-adaptation hashes. Tests and duplicate environment files are omitted.",
+    "original_source_files": {
+      "LICENSE": "06dcddbb6908a0c6dd4a9e8ec822eea41d5a460a53089fecccc8a68049e99241",
+      "dataset/figshare_dataset.py": "2c307ceb1db2edc9638ebd656de770fe6c7b84a7d1099f1da94d0422738837f5",
+      "dataset/matbench_dataset.py": "eae4426ca5180a208882a88d7fdec95ac1bc6ec09bd405aff24df7ec5479dba9",
+      "dataset/utils.py": "9b86bc2d4874a4b7cb0c8ef40cb67db2a3f9f539ce549ab70d1b9aab055aa891",
+      "loader/loader.py": "5e59fae4b52d16603e449716b10ce478ca5d64fc9a748d6f1a2eb864fdfb1553",
+      "logger/logger.py": "144ec76b4bea408e1d9ec0a512d9cb968ed37ec0dc9c02cdf12d10c11c37f5b3",
+      "main.py": "ad77783f840c8f5df7711e62f75aae3e5522dab4b9f675b1ddc34cf0171187d6",
+      "models/attention.py": "593a6268740520bf30cd3598f77bd60b27d77f4ab75bb56c0d5b0418ae45ccbe",
+      "models/cartnet.py": "b7ebecae1e8be6cf7450f762c50cdfd348c1b3dc1f099d244f804fc4dc6601e9",
+      "models/comformer.py": "28ed7ac5cd5ab693e8af0ef3fe846b3b79a81684f51661e804dfc5b135bc43ea",
+      "models/comformer_conv.py": "744ad932c24797456c24c376b56ff5b773ab9ff33ff981496e80169c56695934",
+      "models/comformer_prism.py": "681973f8f2a3f0e0dff9d76618254e717d130c83b65e98a67da3c16e0e3f2c73",
+      "models/master.py": "2e32283206970f947e6791d51fa4a063963f5ac71a1c389aa55496d810fe07cf",
+      "models/prism.py": "a327ca0b11c2e8a4b2021ed50b300373bedccd3261fc322034c349469942cb00",
+      "models/utils.py": "a170b2c49abb6bf6b27129609c5a78d6c1c5499bea7a5a045daf9326e95abb4d",
+      "train/metrics.py": "be55cc3ab4881ba4189b9b954c3da922d34d21663488413a8ad59c85b901071c",
+      "train/train.py": "38712ec8cf9570c7d9a1491e5234b5c9d52e07ec044f4d11d4288c98d686828c"
+    },
+    "release_path_mapping": {
+      "models/cartnet.py": "models/local_backbone.py"
+    }
+  },
+  "lgcnet": {
+    "files": {
+      "models/lgcnet.py": "350ebc7f74cf8cdecb4eca35a5bfc01a9fe698a5f370f420023923844e44d274",
+      "models/context.py": "68549551d3eaef65cdae24c3acf456163ee686c30dfbf8e64dbc88ac605d0c0b",
+      "models/fourier_kan.py": "9c709672660f83befd08431dc5435a2cde64244cd2850583a7f2c4872d0d9dcb",
+      "models/master.py": "773c88eec2ea7fe513f2793d1bf1b4689d9ae0b065b6ce129504cba07ac7bd76",
+      "models/utils.py": "2aa2c45624f542f39cd4e3b681894cbb0d1f85a6925714ebaafcf5ab2076d98b",
+      "models/virtual_bridge.py": "fc7825c192f8540327a58ddd397a3c15bb7adbe2856ebbd6586ede722b16a0f9",
+      "dataset/datasetADP.py": "1076789d677f80e75a00a017c1273eb5ada984f8f98e3d96b828986371231e32",
+      "dataset/figshare_dataset.py": "0ce684f9ad28541c9224eb123430dae22701a482a209ae94c1beb554a9d52383",
+      "dataset/utils.py": "b15b1638984de77934f34ca8770d952d70407c55586488e5373ba863244ca5b6",
+      "loader/loader.py": "79c5eefcc59e1ac20e596e7900b359d4fb9701e78a4c93e3a4ec3296a0730e9a",
+      "logger/logger.py": "7056acea9c4b4858574a9f76a4df6cc8702bef85d93746f173c246bda84c9935",
+      "train/metrics.py": "9a8ba6e61695cea001350ea46ae01d51d1d040c8318439ed9bcaa3c451a661f2",
+      "train/train.py": "b3d923053503d9617b62461511bbfc0d5fa9da5a75948aab6b746ae8a4e4d47b",
+      "main.py": "a22b02633b0828f584d7aa35a8f3fa742c2b5f2101dc0ef6fd2630860edfd303"
+    },
+    "release_note": "Publication naming adaptation; original_source_files preserves pre-adaptation hashes. Tests and duplicate environment files are omitted.",
+    "original_source_files": {
+      "models/cartnet.py": "998696727095977e8931a6195f023e29240edd422bd0a326b9d9b00e536e395a",
+      "models/context.py": "68549551d3eaef65cdae24c3acf456163ee686c30dfbf8e64dbc88ac605d0c0b",
+      "models/fourier_kan.py": "9c709672660f83befd08431dc5435a2cde64244cd2850583a7f2c4872d0d9dcb",
+      "models/master.py": "c75d05e822b81de31ed6db6b3434ac4395b03e6621f2700d2b88c06ac0be6186",
+      "models/utils.py": "2aa2c45624f542f39cd4e3b681894cbb0d1f85a6925714ebaafcf5ab2076d98b",
+      "models/virtual_bridge.py": "5d6191c95776490bb7eb8b7df51d219143b8cffb077ba921830bb684bf72f0fc",
+      "dataset/datasetADP.py": "1076789d677f80e75a00a017c1273eb5ada984f8f98e3d96b828986371231e32",
+      "dataset/figshare_dataset.py": "0ce684f9ad28541c9224eb123430dae22701a482a209ae94c1beb554a9d52383",
+      "dataset/utils.py": "b15b1638984de77934f34ca8770d952d70407c55586488e5373ba863244ca5b6",
+      "loader/loader.py": "79c5eefcc59e1ac20e596e7900b359d4fb9701e78a4c93e3a4ec3296a0730e9a",
+      "logger/logger.py": "7056acea9c4b4858574a9f76a4df6cc8702bef85d93746f173c246bda84c9935",
+      "train/metrics.py": "9a8ba6e61695cea001350ea46ae01d51d1d040c8318439ed9bcaa3c451a661f2",
+      "train/train.py": "b3d923053503d9617b62461511bbfc0d5fa9da5a75948aab6b746ae8a4e4d47b",
+      "main.py": "fb8134d4dad10a6e2ce86391ec139586c533771178f3ea7a6dfda774d9e3e0a9"
+    },
+    "release_path_mapping": {
+      "models/cartnet.py": "models/lgcnet.py"
+    }
+  }
+}

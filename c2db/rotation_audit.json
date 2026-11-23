@@ -1,0 +1,8 @@
+{
+  "protected_original_files": {
+    "train_source.py": "f2c537763a6668d74b768305ae1d05a9e94c91775d36275dd9bbeb7d508f479b",
+    "common.py": "598e982fbdfdc67f0d31aa2b7275dee6fbdf4a169732eac491dd17c03b53b78b",
+    "sources.json": "3125e56dfc9bd3b9d1efa4f99820935d85b8c8a34f523750dfdc71ff331ddd1e"
+  },
+  "note": "Release integrity manifest. Historical metrics and machine-specific evidence paths are not distributed."
+}
