@@ -1,58 +1,80 @@
 # LGCNet
 
-Local–Global–Composition information fusion for crystal property prediction, with a CartNet local backbone and a CGCNN implementation for backbone comparisons.
+**Local–Global–Composition Information Fusion for Crystal Property Prediction**
 
-This is a local code-release preparation package. Dataset payloads, trained weights, test programs, predictions and training logs are intentionally absent. The model is exposed as `LGCNet` in `lgcnet/models/lgcnet.py`. Class/module names, launcher paths and runtime defaults are adapted for this release; model calculations and parameter attribute names are unchanged. The local geometric backbone derives from CartNet, whose attribution and copyright notices are retained.
+LGCNet is a graph neural network that integrates local atomic geometry, global structural information, and chemical composition to predict crystal properties. It combines geometric message passing with virtual-node communication and a composition-aware atom encoder, allowing atomic representations to incorporate information from both their local environments and the crystal as a whole.
 
-## Layout
+The framework is studied on JARVIS, Materials Project, and C2DB datasets for thermodynamic, electronic, mechanical, and magnetic property prediction. A CGCNN-based implementation is also included to investigate the applicability of the information-fusion framework to a different local backbone.
 
-- `lgcnet/`: main model, dataset loaders, training implementation and original experiment launchers.
-- `c2db/`: C2DB preprocessing and training adapters, with frozen source dependencies.
-- `lgcnet_cgcnn/`: alternative local-backbone implementation and experiment launchers.
-- `data/`: documentation placeholders only.
-- `environment.yml`: one shared environment for all implementations.
+## Model overview
 
-## Environment
+LGCNet brings together three sources of information:
 
-Use Linux (or an appropriate Linux GPU environment), Bash 5.1 or later, and an NVIDIA GPU compatible with CUDA 11.8.
+- **Local geometry:** geometric message passing captures interactions within atomic neighborhoods.
+- **Global structure:** multiple virtual nodes exchange information with atomic representations to connect distant environments.
+- **Chemical composition:** a Transformer-based composition encoder supplies composition-dependent context to atomic representations.
+
+These representations are combined for property prediction using task-specific readout configurations. The repository includes the model implementations, data-processing routines, training scripts, and ablation experiments.
+
+## Repository structure
+
+```text
+LGCNet/
+├── lgcnet/                 # Main LGCNet implementation
+│   ├── main.py             # Training entry point
+│   ├── models/             # Model, global communication, and composition encoder
+│   ├── dataset/            # Dataset processing
+│   ├── loader/             # Data loading and splitting
+│   ├── train/              # Training and evaluation routines
+│   ├── logger/             # Training logging
+│   └── scripts/            # Task-specific training and ablation scripts
+├── lgcnet_cgcnn/            # LGC framework with a CGCNN local backbone
+├── c2db/                   # C2DB processing and training workflows
+├── data/                   # Dataset documentation
+├── environment.yml         # Shared Python environment
+└── THIRD_PARTY_NOTICES.md   # Third-party code attribution
+```
+
+## Installation
+
+The training scripts use Linux, Bash 5.1 or later, and an NVIDIA GPU. The shared environment specifies PyTorch 2.4.0 and CUDA 11.8.
 
 ```bash
 conda env create -f environment.yml
 conda activate lgcnet
 ```
 
-The unified environment is assembled from the bundled PRISM dependency versions and the C2DB/CGCNN requirements. It has not yet been installed and GPU-validated as a single environment. It is not an export of the original training server environment.
+## Data
 
-## Training entry points
+The project uses JARVIS, Materials Project, and C2DB data. Dataset files and training, validation, and test split indices will be provided separately. See [data/README.md](data/README.md) for data organization.
 
-The following are existing experiment launchers. Supply the datasets before running them. GPU_IDS and MAX_PARALLEL default to one GPU/process; WANDB is disabled. Training itself may create checkpoints and evaluation outputs locally, which are excluded from publication.
+## Training
 
-| Task | Entry point |
-| --- | --- |
-| JARVIS Ehull, random split | `lgcnet/scripts/jarvis/train_ehull_best_random_multiseed.sh` |
-| MP formation energy | `lgcnet/scripts/mp/train_mp_formation_new_dataset_single_config.sh` (`CONFIG=current`) |
-| MP PBE band gap | `lgcnet/scripts/mp/train_mp_bandgap_new_dataset_virtual_rf_ec_graph_mlp_multiseed.sh` |
-| MP bulk modulus | `lgcnet/scripts/megent/train_mp_bulk_shear_exp2_3_full_ablation_seed01.sh` (`TARGET_KEYS=bulk CANDIDATES=full`) |
-| MP shear modulus | `lgcnet/scripts/megent/train_mp_bulk_shear_missing_composition_ablation_seed01.sh` (`TARGET_KEYS=shear CANDIDATES=bridge_composition`) |
-| C2DB formation energy | `c2db/scripts/pretrain/run_rotation.sh train lgcnet off` (`PROFILE=controlled`) |
-| C2DB other properties | `c2db/scripts/properties/run.sh` (see usage and target catalog) |
-| CGCNN formation energy / Ehull | `lgcnet_cgcnn/scripts/train_jarvis_formation_ehull_4seeds.sh` |
+Run the following examples from the repository root after placing the required data in the corresponding directories. `GPU_IDS` selects the GPU devices, and `MAX_PARALLEL` controls the number of concurrent training processes.
 
-Example, from the repository root after data are available:
+**JARVIS energy above hull:**
 
 ```bash
-GPU_IDS=0 MAX_PARALLEL=1 bash lgcnet/scripts/jarvis/train_ehull_best_random_multiseed.sh
-CONFIG=current GPU_IDS=0 MAX_PARALLEL=1 bash lgcnet/scripts/mp/train_mp_formation_new_dataset_single_config.sh
-PROFILE=controlled GPU_IDS=0 MAX_PARALLEL=1 bash c2db/scripts/pretrain/run_rotation.sh train lgcnet off
+GPU_IDS=0 MAX_PARALLEL=1 \
+bash lgcnet/scripts/jarvis/train_ehull_best_random_multiseed.sh
 ```
 
-The original `megent` directory spelling is retained to preserve script dependencies. Ablation launchers remain beside their shared helpers. Existing launchers can contain research variants; only configurations matched to the final manuscript should be reported as paper reproductions.
+**Materials Project formation energy:**
 
-## Remaining release prerequisites
+```bash
+CONFIG=current GPU_IDS=0 MAX_PARALLEL=1 \
+bash lgcnet/scripts/mp/train_mp_formation_new_dataset_single_config.sh
+```
 
-1. Recover and verify the final JARVIS MBJ, formation-energy, optB88vdW band-gap and total-energy main launchers; the local snapshot does not contain the `train_best` entry points referenced by its old README. Do not substitute an ablation configuration for those experiments.
-2. Restore the exact C2DB prepared datasets and splits. C2DB preprocessing uses external structures for overlap filtering; supplying a different external cohort changes the dataset. For the archived data release, prefer the original prepared version.
-3. Validate this shared environment on the training platform and match final seeds/configurations to the paper. No data-dependent training verification was possible for this code-only package.
-4. Select the project-wide license for the authors' contributions; preserve upstream notices. See THIRD_PARTY_NOTICES.md.
+**C2DB formation energy:**
 
-No GitHub repository has been initialized or contacted for publication.
+```bash
+PROFILE=controlled GPU_IDS=0 MAX_PARALLEL=1 \
+bash c2db/scripts/pretrain/run_rotation.sh train lgcnet off
+```
+
+Additional task and ablation settings are defined in the corresponding training scripts. Dataset locations can be specified through `DATASET_PATH` for JARVIS and Materials Project, or `PREPARED_DIR` for C2DB.
+
+## Acknowledgments
+
+The local geometric backbone builds on CartNet. The repository also includes a CGCNN-based implementation and PRISM code for comparative experiments. Upstream copyright and license notices are retained; see [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) for attribution details.
