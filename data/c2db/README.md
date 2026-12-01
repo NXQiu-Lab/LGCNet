@@ -24,4 +24,9 @@ Set `PREPARED_DIR` to the directory containing `records.json` and `manifest.json
 
 ## Other C2DB properties
 
-The [split manifests](splits/) also provide the material identifiers and input hashes for `ehull`, `gap`, `gap_dir`, `gap_hse`, `gap_dir_hse`, `efermi`, and `abs_magmom_per_atom`. The prepared structure and label files for these tasks are currently unavailable from this repository. The property training workflow expects `properties/structures.json`, a shared `properties/manifest.json`, and each target's `labels.json` and `manifest.json` under `properties/<target>/` within `data/c2db/`.
+Download [c2db_properties_v1.zip](c2db_properties_v1.zip?raw=true) and
+extract it into `data/c2db/`. The extracted `properties/` directory
+contains the shared structures and the labels and manifests for `ehull`,
+`gap`, `gap_dir`, `gap_hse`, `gap_dir_hse`, `efermi`, and
+`abs_magmom_per_atom`. The [split manifests](splits/) list the material
+identifiers and input checksums for each task.
