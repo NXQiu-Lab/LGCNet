@@ -46,7 +46,7 @@ conda activate lgcnet
 
 ## Data
 
-The project uses JARVIS, Materials Project, and C2DB data. Dataset files and training, validation, and test split indices will be provided separately. See [data/README.md](data/README.md) for data organization.
+The JARVIS, Materials Project, and C2DB source records are linked in the [dataset guide](data/README.md). The [split manifests](data/SPLITS.md) list the training, validation, and test materials for each task. The C2DB training scripts require the prepared structure and label files described in the [C2DB guide](data/c2db/README.md).
 
 ## Training
 
@@ -74,4 +74,3 @@ bash c2db/scripts/pretrain/run_rotation.sh train lgcnet off
 ```
 
 Additional task and ablation settings are defined in the corresponding training scripts. Dataset locations can be specified through `DATASET_PATH` for JARVIS and Materials Project, or `PREPARED_DIR` for C2DB.
-
