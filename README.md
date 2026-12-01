@@ -75,6 +75,3 @@ bash c2db/scripts/pretrain/run_rotation.sh train lgcnet off
 
 Additional task and ablation settings are defined in the corresponding training scripts. Dataset locations can be specified through `DATASET_PATH` for JARVIS and Materials Project, or `PREPARED_DIR` for C2DB.
 
-## Acknowledgments
-
-The local geometric backbone builds on CartNet. The repository also includes a CGCNN-based implementation and PRISM code for comparative experiments. Upstream copyright and license notices are retained; see [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) for attribution details.
