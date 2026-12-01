@@ -1,30 +1,27 @@
 # Computational 2D Materials Database (C2DB)
 
-The [official DTU Figshare record](https://data.dtu.dk/articles/dataset/Computational_2D_Materials_Database_C2DB_/14616660) documents the 2021 C2DB release of approximately 4,000 materials. The LGCNet formation-energy benchmark contains 15,613 preprocessed structures. Use the Figshare record for upstream provenance. The [split manifests](splits/) identify the exact benchmark records and provide the expected input hashes. The prepared inputs for the training commands below are currently unavailable from this repository.
+The [DTU Figshare record](https://data.dtu.dk/articles/dataset/Computational_2D_Materials_Database_C2DB_/14616660) documents the 2021 C2DB release of approximately 4,000 materials. The LGCNet formation-energy benchmark uses 15,613 preprocessed structures sourced from the [Computational 2D Materials Database](https://c2db.fysik.dtu.dk/).
 
-Place the prepared input files in this layout:
+## Formation energy
+
+Download [c2db_hform_v1.zip](c2db_hform_v1.zip?raw=true). Extract the two files directly into `data/c2db/`:
 
 ```text
 data/c2db/
 ├── records.json
-├── manifest.json
-└── properties/
-    ├── structures.json
-    ├── manifest.json
-    └── <target>/
-        ├── labels.json
-        └── manifest.json
+└── manifest.json
 ```
 
-Keep the original preprocessing manifests with the prepared files. Verify the SHA-256 of `records.json`, `structures.json`, and each `labels.json` against `source_sha256_from_run_manifests` in the corresponding split manifest. Formation energy (`hform`) uses the master partition. The other seven targets retain the same partition assignment for structures with available labels.
+`records.json` contains the experimental structures and formation-energy labels. It is identical to the file used for training. The accompanying `manifest.json` retains the split assignments, dataset checksums, and aggregate filtering information. It omits internal filesystem paths and details of the external structures used for overlap checks. The [formation-energy split manifest](splits/hform.json) lists 12,491 training, 1,561 validation, and 1,561 test structures.
 
-After obtaining the matching prepared files, run these examples from the repository root:
+After setting up the project environment, run this command from the repository root:
 
 ```bash
 PROFILE=controlled bash c2db/scripts/pretrain/run_rotation.sh train lgcnet off
-
-TARGETS=ehull,gap,gap_dir,gap_hse,gap_dir_hse,efermi,abs_magmom_per_atom \
-  bash c2db/scripts/properties/run.sh train lgcnet
 ```
 
-If the prepared files are stored elsewhere, set `PREPARED_DIR` to the directory containing `records.json` for formation energy, or to the directory containing `structures.json` for the other properties.
+Set `PREPARED_DIR` to the directory containing `records.json` and `manifest.json` if the files are stored elsewhere.
+
+## Other C2DB properties
+
+The [split manifests](splits/) also provide the material identifiers and input hashes for `ehull`, `gap`, `gap_dir`, `gap_hse`, `gap_dir_hse`, `efermi`, and `abs_magmom_per_atom`. The prepared structure and label files for these tasks are currently unavailable from this repository. The property training workflow expects `properties/structures.json`, a shared `properties/manifest.json`, and each target's `labels.json` and `manifest.json` under `properties/<target>/` within `data/c2db/`.
